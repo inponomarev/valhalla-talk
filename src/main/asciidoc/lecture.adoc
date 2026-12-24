@@ -413,7 +413,7 @@ include::diagrams/array-linked-list-xor-indices.dot[]
 
 == A long time ago in a galaxy far, far away...
 
-* Java celebrated 30th anniversary in 2026, and Valhalla preview release is planned for March 2027.
+* Java celebrated 30th anniversary in 2026 (https://youtu.be/ZqGSg4b_cZA[youtu.be/ZqGSg4b_cZA]), and Valhalla preview release is planned for March 2027.
 * In a way, with Valhalla we don't get something new in principle.
 * The story starts 54 years ago: with features and dangers of low-level languages like C, for which Java took its own approach.
 

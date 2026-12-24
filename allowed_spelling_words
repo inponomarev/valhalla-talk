@@ -1,6 +1,7 @@
 personal_ws-1.1 en 0 utf-8
 Ponomarev
 Antora
+Aa
 Asciidoctor
 Asciidoctor's
 Gnuplot
@@ -15,6 +16,7 @@ jol
 JIT
 JVM
 JSON
+qux
 Serializable
 Synthesized
 projectional
@@ -151,6 +153,7 @@ dir
 fde
 lc
 malloc
+mapn
 mut
 nbsp
 noenhanced
