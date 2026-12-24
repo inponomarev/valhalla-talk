@@ -142,6 +142,25 @@ Deque <|... ArrayDeque
 @enduml
 ----
 
+== What `modCount` is for
+
+[source,java]
+----
+Collection<String> c = ...
+Collections.addAll(c, "foo", "bar", "baz");
+for (String s : c) {
+    if (s.equals("foo")) c.add("qux");
+}
+System.out.println(c);
+----
+
+[source]
+----
+ArrayList: java.util.ConcurrentModificationException
+LinkedList: java.util.ConcurrentModificationException
+ArrayDeque: [foo, bar, baz, qux]
+----
+
 == `ArrayList` and `ArrayDeque`
 
 [source,java]
