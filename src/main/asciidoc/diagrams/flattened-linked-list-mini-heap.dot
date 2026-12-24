@@ -1,0 +1,107 @@
+digraph G {
+graph [dpi=180, rankdir="LR", splines=true, nodesep=1.0, ranksep=1.0, fontname="Helvetica"];
+node  [shape=plain, fontname="Helvetica"];
+edge  [fontname="Helvetica", penwidth=1.3];
+
+  // ---------------- HEADER ----------------
+  header [
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR>
+          <TD BGCOLOR="#e6e6e6" COLSPAN="2"><B>Header</B></TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">head</TD>
+          <TD PORT="head">0</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">tail</TD>
+          <TD PORT="tail">4</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">size</TD>
+          <TD>4</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">freeHead</TD>
+          <TD PORT="freeHead">2</TD>
+        </TR>
+      </TABLE>
+    >
+  ];
+
+  // ---------------- FLATTENED ARRAY ----------------
+  nodes [
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR>
+          <TD BGCOLOR="#e6e6e6" COLSPAN="3"><B>flattened Node[]</B></TD>
+        </TR>
+        <TR>
+          <TD BGCOLOR="#f2f2f2"><B>slot</B></TD>
+          <TD BGCOLOR="#f2f2f2"><B>prevXorNext</B></TD>
+          <TD BGCOLOR="#f2f2f2"><B>value</B></TD>
+        </TR>
+
+        <TR>
+          <TD PORT="l0"><B>0</B></TD>
+          <TD>1</TD>
+          <TD PORT="s0">A</TD>
+        </TR>
+
+        <TR>
+          <TD><B>1</B></TD>
+          <TD>0 ^ 3 = 3</TD>
+          <TD PORT="s1">B</TD>
+        </TR>
+
+        <TR>
+          <TD PORT="l2" BGCOLOR="#d9d9d9"><B>2</B></TD>
+          <TD BGCOLOR="#d9d9d9">5</TD>
+          <TD PORT="s2" BGCOLOR="#d9d9d9"><FONT COLOR="#666666">hole</FONT></TD>
+        </TR>
+
+        <TR>
+          <TD><B>3</B></TD>
+          <TD>1 ^ 4 = 5</TD>
+          <TD PORT="s3">D</TD>
+        </TR>
+
+        <TR>
+          <TD PORT="l4"><B>4</B></TD>
+          <TD>3</TD>
+          <TD PORT="s4">E</TD>
+        </TR>
+
+        <TR>
+          <TD BGCOLOR="#d9d9d9"><B>5</B></TD>
+          <TD BGCOLOR="#d9d9d9">6</TD>
+          <TD PORT="s5" BGCOLOR="#d9d9d9"><FONT COLOR="#666666">hole</FONT></TD>
+        </TR>
+
+        <TR>
+          <TD BGCOLOR="#d9d9d9"><B>6</B></TD>
+          <TD BGCOLOR="#d9d9d9">-1</TD>
+          <TD PORT="s6" BGCOLOR="#d9d9d9"><FONT COLOR="#666666">hole</FONT></TD>
+        </TR>
+      </TABLE>
+    >
+  ];
+
+  // keep the two objects side by side
+  header -> nodes [style=invis];
+
+  // ---------------- HEADER LINKS ----------------
+  header:head:e     -> nodes:l0:w [color="#1f78b4", label="head", fontsize=10];
+  header:tail:e     -> nodes:l4:w [color="#1f78b4", label="tail", fontsize=10];
+  header:freeHead:e -> nodes:l2:w [color="#666666", style=dashed, label="freeHead", fontsize=10];
+
+  // ---------------- LIVE LIST ----------------
+  nodes:s0:e -> nodes:s1:e [dir=both, color="#1f78b4"];
+  nodes:s1:e -> nodes:s3:e [dir=both, color="#1f78b4"];
+  nodes:s3:e -> nodes:s4:e [dir=both, color="#1f78b4"];
+
+  // ---------------- FREE-SLOT CHAIN ----------------
+  nodes:s2:e -> nodes:s5:e [color="#666666", style=dashed];
+  nodes:s5:e -> nodes:s6:e [color="#666666", style=dashed];
+}

@@ -1,0 +1,123 @@
+digraph G {
+  graph [dpi=180, rankdir="LR", nodesep=0.6, ranksep=0.8, fontname="Helvetica"];
+  node  [fontname="Helvetica"];
+  edge  [fontname="Helvetica"];
+
+  // ---------------- STACK ----------------
+  stack [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+
+        <TR>
+          <TD BORDER="1">Stack</TD>
+        </TR>
+
+        <TR>
+          <TD>
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#e6e6e6"><B>main</B></TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD PORT="dates" BGCOLOR="#f2f2f2">   Date[] dates   </TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+
+            </TABLE>
+          </TD>
+        </TR>
+
+      </TABLE>
+    >
+  ];
+
+  // ---------------- HEAP ----------------
+  subgraph cluster_heap {
+    label="Heap";
+    color="black";
+
+    dates_array [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD><B>Date[]</B></TD>
+          </TR>
+          <TR>
+            <TD>length = 3</TD>
+          </TR>
+          <TR>
+            <TD PORT="d0" ALIGN="LEFT">dates[0]</TD>
+          </TR>
+          <TR>
+            <TD PORT="d1" ALIGN="LEFT">dates[1]</TD>
+          </TR>
+          <TR>
+            <TD PORT="d2" ALIGN="LEFT">dates[2]</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+
+    date0 [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD COLSPAN="2"><B>Date</B></TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">day</TD>
+            <TD ALIGN="LEFT">1</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">month</TD>
+            <TD ALIGN="LEFT">1</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">year</TD>
+            <TD ALIGN="LEFT">2023</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+
+    date1 [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD COLSPAN="2"><B>Date</B></TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">day</TD>
+            <TD ALIGN="LEFT">2</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">month</TD>
+            <TD ALIGN="LEFT">2</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">year</TD>
+            <TD ALIGN="LEFT">2024</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+  }
+
+  // local variable references the array object
+  stack:dates:e -> dates_array:w;
+
+  // array elements contain references to Date objects
+  dates_array:d0:e -> date0:w;
+  dates_array:d1:e -> date1:w;
+  dates_array:d2:e -> date1:w;
+}

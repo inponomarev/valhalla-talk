@@ -1,0 +1,96 @@
+digraph G {
+  graph [dpi=180, rankdir="LR", nodesep=0.6, ranksep=0.8, fontname="Helvetica"];
+  node  [fontname="Helvetica"];
+  edge  [fontname="Helvetica"];
+
+  // STACK
+  stack [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+
+        <TR>
+          <TD BORDER="1">Stack</TD>
+        </TR>
+
+        <TR>
+          <TD>
+            <TABLE BORDER="1" COLOR="#cc6666" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#f4cccc" PORT="fill"><FONT COLOR="#a61c1c"><B>fillInterval (exited)</B></FONT></TD>
+              </TR>
+
+              <TR>
+                <TD>. . .</TD>
+              </TR>
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" COLOR="#cc6666" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR><TD PORT="dateTo" BGCOLOR="#fde9e7" COLSPAN="2">Date dateTo</TD></TR>
+                    <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">year</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">2026</TD></TR>
+                    <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">month</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">8</TD></TR>
+                    <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">day</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">16</TD></TR>
+                  </TABLE>
+                </TD>
+              </TR>
+            </TABLE>
+          </TD>
+        </TR>
+
+        <TR>
+          <TD>
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#e6e6e6" PORT="main"><B>main</B></TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR><TD PORT="from" BGCOLOR="#f2f2f2" >Date* from</TD></TR>
+
+                  </TABLE>
+                </TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR><TD PORT="to" BGCOLOR="#f2f2f2" >Date* to</TD></TR>
+
+                  </TABLE>
+                </TD>
+              </TR>
+            </TABLE>
+          </TD>
+        </TR>
+
+      </TABLE>
+    >
+  ];
+
+  // Dangling pointers inside the exited frame
+  stack:to:w   -> stack:dateTo:w   [style=dashed, color="#a61c1c"];
+  stack:from:e -> heap_date:w      [style=dashed, color="#a61c1c"];
+
+
+  // HEAP
+  subgraph cluster_heap {
+    label="Heap";
+    color="black";
+
+    heap_date [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" COLOR="#cc6666" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">year</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">2026</TD></TR>
+          <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">month</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">8</TD></TR>
+          <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">day</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">15</TD></TR>
+        </TABLE>
+      >
+    ];
+  }
+
+  // keep heap on the right
+  stack:main -> heap_date [style=invis];
+}

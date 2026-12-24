@@ -21,7 +21,7 @@ src/main/asciidoc/*.png
 /*.bat
 .asciidoctor
 /src/main/asciidoc/images/diag-*.png
+/src/main/asciidoc/images/diag-*.svg
 /.jqwik-database
 *.bak
-/src/main/asciidoc/images/leapyear*.png
 /src/main/asciidoc/fit.log
