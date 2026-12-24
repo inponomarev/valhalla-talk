@@ -1,4 +1,6 @@
 digraph Java {
+	dpi=164;
+	ranksep=0.2;
 	rankdir="LR";
 	node[shape=plaintext]
 	node[fontname="Helvetica"]
@@ -15,7 +17,7 @@ digraph Java {
 				<td>size: 3</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#EEBF99",margin=0,width=0,height=0];
 	n2[label=<
 		<table border='0' cellborder='1' cellspacing='0'>
 			<tr>
@@ -25,7 +27,7 @@ digraph Java {
 				<td>item: foo</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#EEBF99",margin=0,width=0,height=0];
 	n3[label=<
 		<table border='0' cellborder='1' cellspacing='0'>
 			<tr>
@@ -35,7 +37,7 @@ digraph Java {
 				<td>item: bar</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#EEBF99",margin=0,width=0,height=0];
 	n4[label=<
 		<table border='0' cellborder='1' cellspacing='0'>
 			<tr>
@@ -45,7 +47,7 @@ digraph Java {
 				<td>item: baz</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#EEBF99",margin=0,width=0,height=0];
 	null1[label="null",shape=circle,margin=0,fontsize=12];
 	n4 -> null1[label="next",fontsize=12];
 	n4 -> n3[label="prev",fontsize=12];

@@ -1,4 +1,6 @@
 digraph Java {
+	dpi=143;
+	ranksep=0.2;
 	rankdir="TB";
 	node[shape=plaintext]
 	node[fontname="Helvetica"]
@@ -15,20 +17,20 @@ digraph Java {
 				<td>size: 3</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#99C7E0",margin=0,width=0,height=0];
 	n2[label=<
 		<table border='0' cellborder='1' cellspacing='0' cellpadding='9'>
 			<tr>
-				<td port="f0" bgcolor='yellow'></td>
-				<td port="f1" bgcolor='yellow'></td>
-				<td port="f2" bgcolor='yellow'></td>
-				<td port="f3" bgcolor='yellow'></td>
-				<td port="f4" bgcolor='yellow'></td>
-				<td port="f5" bgcolor='yellow'></td>
-				<td port="f6" bgcolor='yellow'></td>
-				<td port="f7" bgcolor='yellow'></td>
-				<td port="f8" bgcolor='yellow'></td>
-				<td port="f9" bgcolor='yellow'></td>
+				<td port="f0" bgcolor='#99C7E0'></td>
+				<td port="f1" bgcolor='#99C7E0'></td>
+				<td port="f2" bgcolor='#99C7E0'></td>
+				<td port="f3" bgcolor='#99C7E0'></td>
+				<td port="f4" bgcolor='#99C7E0'></td>
+				<td port="f5" bgcolor='#99C7E0'></td>
+				<td port="f6" bgcolor='#99C7E0'></td>
+				<td port="f7" bgcolor='#99C7E0'></td>
+				<td port="f8" bgcolor='#99C7E0'></td>
+				<td port="f9" bgcolor='#99C7E0'></td>
 			</tr>
 		</table>
 	>];
@@ -126,27 +128,27 @@ digraph Java {
 				<td>tail: 3</td>
 			</tr>
 		</table>
-	>,style=filled,fillcolor=yellow,margin=0,width=0,height=0];
+	>,style=filled,fillcolor="#F5D999",margin=0,width=0,height=0];
 	n10[label=<
 		<table border='0' cellborder='1' cellspacing='0' cellpadding='9'>
 			<tr>
-				<td port="f0" bgcolor='yellow'></td>
-				<td port="f1" bgcolor='yellow'></td>
-				<td port="f2" bgcolor='yellow'></td>
-				<td port="f3" bgcolor='yellow'></td>
-				<td port="f4" bgcolor='yellow'></td>
-				<td port="f5" bgcolor='yellow'></td>
-				<td port="f6" bgcolor='yellow'></td>
-				<td port="f7" bgcolor='yellow'></td>
-				<td port="f8" bgcolor='yellow'></td>
-				<td port="f9" bgcolor='yellow'></td>
-				<td port="f10" bgcolor='yellow'></td>
-				<td port="f11" bgcolor='yellow'></td>
-				<td port="f12" bgcolor='yellow'></td>
-				<td port="f13" bgcolor='yellow'></td>
-				<td port="f14" bgcolor='yellow'></td>
-				<td port="f15" bgcolor='yellow'></td>
-				<td port="f16" bgcolor='yellow'></td>
+				<td port="f0" bgcolor='#F5D999'></td>
+				<td port="f1" bgcolor='#F5D999'></td>
+				<td port="f2" bgcolor='#F5D999'></td>
+				<td port="f3" bgcolor='#F5D999'></td>
+				<td port="f4" bgcolor='#F5D999'></td>
+				<td port="f5" bgcolor='#F5D999'></td>
+				<td port="f6" bgcolor='#F5D999'></td>
+				<td port="f7" bgcolor='#F5D999'></td>
+				<td port="f8" bgcolor='#F5D999'></td>
+				<td port="f9" bgcolor='#F5D999'></td>
+				<td port="f10" bgcolor='#F5D999'></td>
+				<td port="f11" bgcolor='#F5D999'></td>
+				<td port="f12" bgcolor='#F5D999'></td>
+				<td port="f13" bgcolor='#F5D999'></td>
+				<td port="f14" bgcolor='#F5D999'></td>
+				<td port="f15" bgcolor='#F5D999'></td>
+				<td port="f16" bgcolor='#F5D999'></td>
 			</tr>
 		</table>
 	>];

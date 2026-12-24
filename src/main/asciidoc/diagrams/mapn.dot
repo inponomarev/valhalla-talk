@@ -1,5 +1,6 @@
 digraph Java {
-	rankdir="LR";
+	dpi=220;
+	rankdir="TB";
 	node[shape=plaintext]
 	node[fontname="Helvetica"]
 	edge[fontname="Helvetica"]
