@@ -40,6 +40,7 @@ image::blochonlinkedlist.png[]
 [plantuml]
 ----
 @startuml
+skinparam dpi 128
 hide empty members
 
 interface Collection<E> {
@@ -94,6 +95,7 @@ hide ArrayList
 [plantuml]
 ----
 @startuml
+skinparam dpi 128
 hide empty members
 
 interface Collection<E> {
@@ -801,100 +803,147 @@ include::diagrams/valhalla-flattened-array.dot[]
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
-var list = new RingArrayBackedList();
-
+----
+var list =
+  new RingArrayBackedList();
+----
+|
 [graphviz]
 ----
 include::diagrams/1.dot[]
 ----
-
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
+----
 list.add("A");
+----
 
+* A trick: zero means "my neighbours are `i-1` and `i + 1`{nbsp}", non-zero -- `prev ^ next`.
+* This spares us from non-zero initialisation of the flattened array elements.
+|
 [graphviz]
 ----
 include::diagrams/2.dot[]
 ----
-
-* A trick: zero means "my neighbours are `i-1` and `i + 1`{nbsp}", non-zero -- `prev ^ next`.
-* This spares us from non-zero initialization of the flattened array elements.
-
-
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
+----
 list.add("B");
 list.add("C");
-
+----
+|
 [graphviz]
 ----
 include::diagrams/3.dot[]
 ----
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
+----
 list.pollFirst();
-
+----
+|
 [graphviz]
 ----
 include::diagrams/4.dot[]
 ----
-
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
+----
 list.add("D");
+----
 
+* List populates the `afterTail`, just like ArrayDeque, to avoid fragmentation.
+|
 [graphviz]
 ----
 include::diagrams/5.dot[]
 ----
-
-* List populates the `afterTail`, just like ArrayDeque, to avoid fragmentation.
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
-list.addFirst("E"); list.addFirst("F"); list.addFirst("G");
+----
+list.addFirst("E");
+list.addFirst("F");
+list.addFirst("G");
+----
 
+* If we use it only as `Deque`, we'll never have more than two fragments!
+|
 [graphviz]
 ----
 include::diagrams/6.dot[]
 ----
-
-* If we use it only as `Deque`, we'll never have more than two fragments!
-
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
+----
 list.remove("B");
+----
 
+* Removal from the middle will lead to fragmentation of both used and free node lists.
+|
 [graphviz]
 ----
 include::diagrams/7.dot[]
 ----
-
-* Removal from the middle will lead to fragmentation of both used and free node lists.
+|===
 
 == LinkedList revamped: the idea of "mini-heap"
 
+[cols="45a,55a"]
+|===
+|
 [source,java]
-list.add("H"); list.add("I");
+----
+list.add("H");
+list.add("I");
+----
 
+* Free nodes are being reused.
+|
 [graphviz]
 ----
 include::diagrams/8.dot[]
 ----
-
-* Free nodes are being reused.
+|===
 
 == Problems: `System.arraycopy` is slow
 

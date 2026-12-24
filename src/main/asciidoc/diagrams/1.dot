@@ -1,7 +1,7 @@
 // 1. new RingArrayBackedList()
 // List: []. Yellow = changed by this step.
 digraph G {
-graph [dpi=180, rankdir="LR", splines=true, nodesep=1.0, ranksep=1.6, fontname="Helvetica"];
+graph [dpi=112, rankdir="LR", splines=true, nodesep=1.0, ranksep=1.6, fontname="Helvetica"];
 node  [shape=plain, fontname="Helvetica"];
 edge  [fontname="Helvetica", penwidth=1.3];
 
