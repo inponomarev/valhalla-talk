@@ -42,7 +42,7 @@ $timeline << EOD
 EOD
 
 plot \
-    $timeline using 1:2 with impulses linewidth 1.5 notitle, \
-    $timeline using 1:2 with points pointtype 7 pointsize 1 notitle, \
+    $timeline using 1:2 with impulses linewidth 1.5 linecolor rgb "#000000" notitle, \
+    $timeline using 1:2 with points pointtype 7 pointsize 1 linecolor rgb "#000000" notitle, \
     $timeline using 1:3:4 with labels center font ",18" notitle, \
     $timeline using 1:5:6 with labels center font ",14" notitle

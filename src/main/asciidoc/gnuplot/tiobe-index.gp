@@ -21,7 +21,7 @@ set grid xtics ytics linewidth 1.5 linecolor black
 
 set key top right
 
-set label 1 "Data: TIOBE Index — https://www.tiobe.com/tiobe-index/" \
+set label 1 "Data: TIOBE Index — tiobe.com/tiobe-index" \
     at graph 0.02,0.96 font ",15" front
 
 # Colourblind-friendly palette, solid lines

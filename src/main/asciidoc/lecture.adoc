@@ -802,20 +802,23 @@ include::diagrams/flattened-linked-list-mini-heap.dot[]
 ----
 |===
 
-== Problems
+== Problems: `System.arraycopy` is slow
 
-<TODO: System.arrayCopy is slow: 
-my letter https://mail.openjdk.org/archives/list/valhalla-dev@openjdk.org/thread/MLQNKVVCC7AIQEXEYN3MDTZ7PSHXF26Z/
+* We copy the whole array every time the buffer grows
+* On flat arrays, `System.arraycopy` is 8–20x slower than a `for` loop (faster on `Object[]`) +
+https://mail.openjdk.org/archives/list/valhalla-dev@openjdk.org/thread/MLQNKVVCC7AIQEXEYN3MDTZ7PSHXF26Z[mail.openjdk.org/archives/list/valhalla-dev@openjdk.org/thread/MLQNKVVCC7AIQEXEYN3MDTZ7PSHXF26Z]
+* The JIT compiler always takes the slow path for flat arrays, still not fixed +
+https://bugs.openjdk.org/browse/JDK-8251971[bugs.openjdk.org/browse/JDK-8251971]
+* Workaround for now: copy in a loop, which makes it slower than `ArrayList` when growing.
 
-and the related feature
-https://bugs.openjdk.org/browse/JDK-8251971 
+== Problems: not a drop-in replacement for `LinkedList`
 
-
-...>
-
-== <...>
-
-<TODO: cannot be a drop-in replacement for LinkedList as is, as LinkedList can contain more than Integer.MAX_VALUE elements>
+* Arrays are indexed by `int`, so we cannot hold more than `Integer.MAX_VALUE` elements +
+https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html[docs.oracle.com/javase/specs/jls/se25/html/jls-10.html]
+* `LinkedList` has no such limit, and the `Collection` contract allows bigger sizes +
+https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html[docs.oracle.com/javase/8/docs/api/java/util/Collection.html]
+* But a `LinkedList` that big is only half-working: `size()` overflows, `iterator()` throws +
+https://bugs.openjdk.org/browse/JDK-8032900[bugs.openjdk.org/browse/JDK-8032900]
 
 == Add/remove from the head
 
