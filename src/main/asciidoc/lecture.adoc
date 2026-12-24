@@ -146,20 +146,18 @@ Deque <|... ArrayDeque
 
 [source,java]
 ----
-Collection<String> c = ...
-Collections.addAll(c, "foo", "bar", "baz");
+Collection<String> c = ... //empty mutable collection
+Collections.addAll(c, "one", "two", "three");
 for (String s : c) {
-    if (s.equals("foo")) c.add("qux");
+    System.out.println(s);
+    if (s.equals("one")) c.add("four");
 }
 System.out.println(c);
 ----
 
-[source]
-----
-ArrayList: java.util.ConcurrentModificationException
-LinkedList: java.util.ConcurrentModificationException
-ArrayDeque: [foo, bar, baz, qux]
-----
+[%step]
+* `ArrayList`, `LinkedList`: "one", `java.util.ConcurrentModificationException` 
+* `ArrayDeque`: "one", "two", "three", "[one, two, three, four]".
 
 == `ArrayList` and `ArrayDeque`
 
@@ -246,9 +244,9 @@ a|
 |===
 
 
-== Linked list is not a "bad" structure _per se_ 
+== Linked list is not a bad structure _per se_ 
 
-[cols="60a,40a"]
+[cols="50a,50a"]
 |===
 |
 Penalty points for each operation:
@@ -265,7 +263,7 @@ include::gnuplot/penalty-points.gp[]
 
 == `LinkedList` problems: iteration performance
 
-[cols="60a,40a"]
+[cols="50a,50a"]
 |===
 |
 [source,java]
@@ -287,7 +285,7 @@ include::gnuplot/iteration-time.gp[]
 
 == `LinkedList` problems: memory
 
-[cols="60a,40a"]
+[cols="50a,50a"]
 |===
 |
 [source,java]
@@ -801,25 +799,102 @@ include::diagrams/valhalla-flattened-array.dot[]
 * `LocalDate[100_000]` before Valhalla: (24 LocalDate object + 4 ref) * 100{nbsp}000 = 2{nbsp}800{nbsp}000 bytes, 100{nbsp}000 allocations.
 * Flattened `LocalDate[100_000]`: (8 flattened LocalDate) *100{nbsp}000 = 800{nbsp}000 bytes, zero allocations.
 
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+var list = new RingArrayBackedList();
+
+[graphviz]
+----
+include::diagrams/1.dot[]
+----
+
 
 == LinkedList revamped: the idea of "mini-heap"
 
-<TODO: split to several slides, give examples of populating the list, removing data from the middle, and reusing the holes, also growing the buffer>
+[source,java]
+list.add("A");
 
-[cols="50a,50a"]
-|===
-|
-* `value record Node(int prevXorNext, Object ref)`
-* flattened array with the list itself + the chain of "holes"
-* exponentially grow the array as needed
-* all the O(1) promises kept
-* *8 bytes* per Node (4 for `int` + 4 for the compressed ref) -- 3x gain vs `LinkedList$Node`!
-|
 [graphviz]
 ----
-include::diagrams/flattened-linked-list-mini-heap.dot[]
+include::diagrams/2.dot[]
 ----
-|===
+
+* A trick: zero means "my neighbours are `i-1` and `i + 1`{nbsp}", non-zero -- `prev ^ next`.
+* This spares us from non-zero initialization of the flattened array elements.
+
+
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.add("B");
+list.add("C");
+
+[graphviz]
+----
+include::diagrams/3.dot[]
+----
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.pollFirst();
+
+[graphviz]
+----
+include::diagrams/4.dot[]
+----
+
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.add("D");
+
+[graphviz]
+----
+include::diagrams/5.dot[]
+----
+
+* List populates the `afterTail`, just like ArrayDeque, to avoid fragmentation.
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.addFirst("E"); list.addFirst("F"); list.addFirst("G");
+
+[graphviz]
+----
+include::diagrams/6.dot[]
+----
+
+* If we use it only as `Deque`, we'll never have more than two fragments!
+
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.remove("B");
+
+[graphviz]
+----
+include::diagrams/7.dot[]
+----
+
+* Removal from the middle will lead to fragmentation of both used and free node lists.
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[source,java]
+list.add("H"); list.add("I");
+
+[graphviz]
+----
+include::diagrams/8.dot[]
+----
+
+* Free nodes are being reused.
 
 == Problems: `System.arraycopy` is slow
 
