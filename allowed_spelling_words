@@ -109,6 +109,7 @@ LOC
 Untaxable
 cyclomatic
 gc
+gp
 jacoco
 nallowance
 Math

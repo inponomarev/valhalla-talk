@@ -16,7 +16,8 @@ target/
 *.ipr
 
 #auto-generated images
-src/main/asciidoc/*.png
+/src/main/asciidoc/gnuplot/*.png
+/src/main/asciidoc/gnuplot/*.svg
 /old/
 /*.bat
 .asciidoctor
@@ -24,4 +25,4 @@ src/main/asciidoc/*.png
 /src/main/asciidoc/images/diag-*.svg
 /.jqwik-database
 *.bak
-/src/main/asciidoc/fit.log
+/src/main/asciidoc/gnuplot/fit.log
