@@ -11,6 +11,7 @@ api
 DSL
 DTO
 DTOs
+jol
 JVM
 JSON
 Serializable
@@ -32,6 +33,7 @@ asciidoc
 bgcolor
 center
 centric
+cli
 color
 colorful
 css
@@ -80,7 +82,9 @@ sqrt
 startuml
 svg
 syntrax
+SZ
 toclevels
+TODO
 tsdto
 tsgen
 url
@@ -135,11 +139,13 @@ TIOBE
 amortized
 arraydeque
 baz
+bh
 blk
 blochonlinkedlist
 cccc
 csv
 dat
+deque
 dir
 fde
 lc
@@ -163,6 +169,7 @@ struct
 th
 timefmt
 tiobe
+valhalla
 vermillion
 xdata
 xtics

@@ -149,9 +149,7 @@ Deque <|... ArrayDeque
 Collection<String> list = new ArrayList<>();
 Collection<String> deque = new ArrayDeque<>();
 for (String s : List.of("foo", "bar", "baz")) {
-    list.add(s);
-    deque.add(s);
-}
+  list.add(s); deque.add(s); }
 ----
 
 
@@ -231,17 +229,22 @@ a|
 
 == Linked list is not a "bad" structure _per se_ 
 
-<TODO: count "penalty points"
-* + 0.5 for "amortized O(1)"
-* + 1 for "O(N)"
+[cols="60a,40a"]
+|===
+|
+Penalty points for each operation:
 
-ArrayList: 2.5
-ArrayDeque: 2
-LinkedList: 1
+* O(1): 0
+* amortized O(1): +0.5
+* O(N): +1
+|
+[gnuplot]
+----
+include::gnuplot/penalty-points.gp[]
+----
+|===
 
->
-
-== LinkedList problems: time
+== `LinkedList` problems: iteration performance
 
 [cols="60a,40a"]
 |===
@@ -332,6 +335,7 @@ Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
 
 * The trick is not new : Hashmap vs MapN
 
+<TODO: LJV example of HashMap and MapN holding the same values>
 
 == Could we pack `LinkedList` into an `Object[]`?
 
@@ -816,7 +820,7 @@ include::gnuplot/iterate.gp[]
 
 * A "mini-heap" based implementation beats classic `LinkedList` nearly everywhere, while keeping the big-O promises and having *3x less memory overhead*.
 * Only became possible with Valhalla.
-* This is very far from "drop-in replacement", but it's a good excercise and example of what Valhalla allows us to do.
+* This is very far from "drop-in replacement", but it's a good exercise and example of what Valhalla allows us to do.
 
 == Conclusions
 

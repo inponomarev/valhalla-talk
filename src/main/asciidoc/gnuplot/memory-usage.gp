@@ -3,7 +3,7 @@ set ylabel "Memory, MB"
 set yrange [0:45]
 set xrange [0:4]
 
-set style fill solid 0.8 border -1
+set style fill solid 1.0 border -1
 set boxwidth 0.7
 set grid ytics
 unset key
@@ -13,10 +13,10 @@ set xtics ("ArrayList" 1, \
            "LinkedList" 3)
 
 $DATA << EOD
-# x   MB
-1   20
-2   20
-3   40
+# x   MB   color
+1   20   0x0072B2
+2   20   0xE69F00
+3   40   0xD55E00
 EOD
 
-plot $DATA using 1:2 with boxes
+plot $DATA using 1:2:3 with boxes lc rgb variable
