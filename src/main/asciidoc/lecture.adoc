@@ -335,7 +335,35 @@ Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
 
 * The trick is not new : Hashmap vs MapN
 
-<TODO: LJV example of HashMap and MapN holding the same values>
+[cols="20a,80a"]
+|===
+|
+[source,java]
+----
+Map<String, Integer> hashMap = 
+ new HashMap<>();
+ hashMap.put("Aa", 1);
+ hashMap.put("BB", 2);
+ hashMap.put("bar", 3);
+----
+|
+[graphviz]
+----
+include::diagrams/hashmap.dot[]
+----
+|
+[source,java]
+----
+Map<String, Integer> mapN = 
+  Map.of("Aa", 1, "BB", 2, "bar", 3);
+----
+|
+[graphviz]
+----
+include::diagrams/mapn.dot[]
+----
+|===
+
 
 == Could we pack `LinkedList` into an `Object[]`?
 
@@ -621,6 +649,13 @@ C# ("Java competitor", 4 years younger than Java)
 * has GC, but also has `struct` for "stack-allocated" value types and `ref` for passing values by reference.
 * `ref` escape scope is checked by the compiler: you cannot pass a `ref` to something stack-allocated into a global storage.
 * `List<int>` doesn't use boxing.
+|===
+
+
+== Of course, Java way is not the only way...
+
+[cols="20a,80a"]
+|===
 |
 image::rust-logo-blk.svg[{image-80-width}]
 |
@@ -629,6 +664,7 @@ Rust ("C competitor", roughly 10 years younger than Java)
 * Has `struct`, immutable (`&`) and mutable (`&mut`) references
 * Borrow checking/lifetime checking in compile time.
 |===
+
 
 == ...But for the 20 years that followed, C and Java have remained the top 2 languages on TIOBE index
 
