@@ -959,6 +959,26 @@ include::diagrams/8.dot[]
 ----
 |===
 
+
+== LinkedList revamped: the idea of "mini-heap"
+
+[cols="45a,55a"]
+|===
+|
+[source,java]
+----
+list.add("J"); list.add("K");
+list.add("L"); list.add("M");
+----
+
+* Free nodes are being reused.
+|
+[graphviz]
+----
+include::diagrams/9.dot[]
+----
+|===
+
 == Problems: `System.arraycopy` is slow
 
 * We copy the whole array every time the buffer grows

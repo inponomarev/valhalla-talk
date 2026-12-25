@@ -1,0 +1,64 @@
+// 9. addLast(J), addLast(K), addLast(L), addLast(M): the buffer grows
+// List: [G, F, E, C, D, H, I, J, K, L, M]. Yellow = new elements and changed header fields; all others moved to new slots.
+digraph G {
+graph [dpi=112, rankdir="LR", splines=true, nodesep=1.0, ranksep=1.6, fontname="Helvetica"];
+node  [shape=plain, fontname="Helvetica"];
+edge  [fontname="Helvetica", penwidth=1.3];
+
+  // ---------------- HEADER ----------------
+  header [
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD BGCOLOR="#e6e6e6" COLSPAN="2"><B>Header</B></TD></TR>
+        <TR><TD ALIGN="LEFT">nodes</TD><TD PORT="nodes" BGCOLOR="#fff2b3">ref</TD></TR>
+        <TR><TD ALIGN="LEFT">size</TD><TD PORT="size" BGCOLOR="#fff2b3">11</TD></TR>
+        <TR><TD ALIGN="LEFT">beforeHead</TD><TD PORT="beforeHead" BGCOLOR="#fff2b3">14</TD></TR>
+        <TR><TD ALIGN="LEFT">head</TD><TD PORT="head" BGCOLOR="#fff2b3">0</TD></TR>
+        <TR><TD ALIGN="LEFT">tail</TD><TD PORT="tail" BGCOLOR="#fff2b3">10</TD></TR>
+        <TR><TD ALIGN="LEFT">afterTail</TD><TD PORT="afterTail" BGCOLOR="#fff2b3">11</TD></TR>
+      </TABLE>
+    >
+  ];
+
+  // ---------------- FLATTENED ARRAY ----------------
+  nodes [
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD PORT="title" BGCOLOR="#e6e6e6" COLSPAN="3"><B>flattened Node[15]</B></TD></TR>
+        <TR><TD BGCOLOR="#f2f2f2"><B>slot</B></TD><TD BGCOLOR="#f2f2f2"><B>link</B></TD><TD BGCOLOR="#f2f2f2"><B>value</B></TD></TR>
+        <TR><TD PORT="l0"><B>0</B></TD><TD>14 ^ 1 = 15</TD><TD PORT="s0">G</TD></TR>
+        <TR><TD PORT="l1"><B>1</B></TD><TD>0</TD><TD PORT="s1">F</TD></TR>
+        <TR><TD PORT="l2"><B>2</B></TD><TD>0</TD><TD PORT="s2">E</TD></TR>
+        <TR><TD PORT="l3"><B>3</B></TD><TD>0</TD><TD PORT="s3">C</TD></TR>
+        <TR><TD PORT="l4"><B>4</B></TD><TD>0</TD><TD PORT="s4">D</TD></TR>
+        <TR><TD PORT="l5"><B>5</B></TD><TD>0</TD><TD PORT="s5">H</TD></TR>
+        <TR><TD PORT="l6"><B>6</B></TD><TD>0</TD><TD PORT="s6">I</TD></TR>
+        <TR><TD PORT="l7"><B>7</B></TD><TD>0</TD><TD PORT="s7" BGCOLOR="#fff2b3">J</TD></TR>
+        <TR><TD PORT="l8"><B>8</B></TD><TD>0</TD><TD PORT="s8" BGCOLOR="#fff2b3">K</TD></TR>
+        <TR><TD PORT="l9"><B>9</B></TD><TD>0</TD><TD PORT="s9" BGCOLOR="#fff2b3">L</TD></TR>
+        <TR><TD PORT="l10"><B>10</B></TD><TD>0</TD><TD PORT="s10" BGCOLOR="#fff2b3">M</TD></TR>
+        <TR><TD PORT="l11" BGCOLOR="#d9d9d9"><B>11..13</B></TD><TD BGCOLOR="#d9d9d9">0</TD><TD BGCOLOR="#d9d9d9"><FONT COLOR="#666666">free</FONT></TD></TR>
+        <TR><TD PORT="l14" BGCOLOR="#d9d9d9"><B>14</B></TD><TD BGCOLOR="#d9d9d9">13 ^ 0 = 13</TD><TD PORT="s14" BGCOLOR="#d9d9d9"><FONT COLOR="#666666">free</FONT></TD></TR>
+      </TABLE>
+    >
+  ];
+
+  // ---------------- HEADER LINKS ----------------
+  header:nodes:e      -> nodes:title:w [color="black"];
+  header:beforeHead:e -> nodes:l14:w [color="#666666", style=dashed];
+  header:head:e       -> nodes:l0:w [color="#1f78b4"];
+  header:tail:e       -> nodes:l10:w [color="#1f78b4"];
+  header:afterTail:e  -> nodes:l11:w [color="#666666", style=dashed];
+
+  // ---------------- LIVE LIST ----------------
+  nodes:s0:e -> nodes:s1:e [dir=both, color="#1f78b4"];
+  nodes:s1:e -> nodes:s2:e [dir=both, color="#1f78b4"];
+  nodes:s2:e -> nodes:s3:e [dir=both, color="#1f78b4"];
+  nodes:s3:e -> nodes:s4:e [dir=both, color="#1f78b4"];
+  nodes:s4:e -> nodes:s5:e [dir=both, color="#1f78b4"];
+  nodes:s5:e -> nodes:s6:e [dir=both, color="#1f78b4"];
+  nodes:s6:e -> nodes:s7:e [dir=both, color="#1f78b4"];
+  nodes:s7:e -> nodes:s8:e [dir=both, color="#1f78b4"];
+  nodes:s8:e -> nodes:s9:e [dir=both, color="#1f78b4"];
+  nodes:s9:e -> nodes:s10:e [dir=both, color="#1f78b4"];
+}
