@@ -31,10 +31,31 @@ include::_doc_general_attributes.adoc[]
 
 
 
-== LinkedList
+
+== Эпиграф 1
 
 :x-post-url: https://x.com/joshbloch/status/583813919019573248
 include::x-post.adoc[]
+
+== Эпиграф 2
+
+:x-post-url: https://x.com/tagir_valeev/status/1217288714075897857
+include::x-post.adoc[]
+//image::tagir1.png[]
+
+[%notitle]
+== Эпиграф 2
+
+:x-post-url: https://x.com/tagir_valeev/status/1217288776877297664
+include::x-post.adoc[]
+//image::tagir2.png[]
+
+[%notitle]
+== Эпиграф 2
+
+:x-post-url: https://x.com/tagir_valeev/status/1217288846674669568
+include::x-post.adoc[]
+//image::tagir3.png[]
 
 
 == What is LinkedList?
