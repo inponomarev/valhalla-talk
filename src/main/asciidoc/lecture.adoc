@@ -58,7 +58,7 @@ include::x-post.adoc[]
 //image::tagir3.png[]
 
 
-== What is LinkedList?
+== What is `LinkedList`?
 
 [plantuml]
 ----
@@ -201,7 +201,7 @@ include::diagrams/arraylist-memory-layout.dot[]
 
 
 
-== LinkedList
+== `LinkedList`
 
 [source,java]
 ----
@@ -214,7 +214,7 @@ list.add("foo"); list.add("bar"); list.add("baz");
 include::diagrams/linkedlist-memory-layout.dot[]
 -----
 
-== LinkedList
+== `LinkedList`
 
 [source,java]
 ----
@@ -365,7 +365,7 @@ Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
 ----
 
 
-== LinkedList problems
+== `LinkedList` problems
 
 1. `Node` is 24 bytes per element (while `ArrayList` typically takes only 4 bytes per compressed object reference)
 2. Potentially poor data locality -- less effective CPU cache usage
@@ -428,7 +428,7 @@ Only if Java had `&` operator!
 include::diagrams/array-linked-list-object-indices.dot[]
 ----
 
-== Or if it was possible to store `int`s together with `Object`s...
+== Or if it was possible to store `int`{zwsp}s together with `Object`{zwsp}s...
 
 [graphviz]
 ----
@@ -728,7 +728,7 @@ include::gnuplot/tiobe-index.gp[]
 ----
 
 
-== The price we pay for safety in Java: memory and performance overhead
+== The price we pay for safety in Java:+++<br/>+++memory and performance overhead
 
 Objects that could have been simple values: Java21, 64bits, compressed references, measured with JOL:
 
@@ -836,7 +836,7 @@ include::diagrams/valhalla-flattened-array.dot[]
 * `LocalDate[100_000]` before Valhalla: (24 LocalDate object + 4 ref) * 100{nbsp}000 = 2{nbsp}800{nbsp}000 bytes, 100{nbsp}000 allocations.
 * Flattened `LocalDate[100_000]`: (8 flattened LocalDate) *100{nbsp}000 = 800{nbsp}000 bytes, zero allocations.
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -853,7 +853,7 @@ include::diagrams/1.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -863,7 +863,7 @@ include::diagrams/1.dot[]
 list.add("A");
 ----
 
-* A trick: zero means "my neighbours are `i-1` and `i + 1`{nbsp}", non-zero -- `prev ^ next`.
+* A trick: zero means "my neighbours are `i-1` and `i + 1`{zwsp}", non-zero -- `prev ^ next`.
 * This spares us from non-zero initialisation of the flattened array elements.
 |
 [graphviz]
@@ -872,7 +872,7 @@ include::diagrams/2.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -889,7 +889,7 @@ include::diagrams/3.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -905,7 +905,7 @@ include::diagrams/4.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -923,7 +923,7 @@ include::diagrams/5.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -943,7 +943,7 @@ include::diagrams/6.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -961,7 +961,7 @@ include::diagrams/7.dot[]
 ----
 |===
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -981,7 +981,7 @@ include::diagrams/8.dot[]
 |===
 
 
-== LinkedList revamped: the idea of "mini-heap"
+== `LinkedList` revamped: the idea of "mini-heap"
 
 [cols="45a,55a"]
 |===
@@ -1053,7 +1053,7 @@ include::gnuplot/getMiddle.gp[]
 include::gnuplot/iterate.gp[]
 ----
 
-== Conclusions about Linked List
+== Conclusions about `LinkedList`
 
 * A "mini-heap" based implementation beats classic `LinkedList` nearly everywhere, while keeping the big-O promises and having *3x less memory overhead*.
 * Only became possible with Valhalla.
