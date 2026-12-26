@@ -862,9 +862,13 @@ include::diagrams/1.dot[]
 ----
 list.add("A");
 ----
+Zero means "my neighbours are `i-1` and `i + 1`{zwsp}", non-zero -- `prev ^ next`, to avoid non-zero initialisation of the array elements.
 
-* A trick: zero means "my neighbours are `i-1` and `i + 1`{zwsp}", non-zero -- `prev ^ next`.
-* This spares us from non-zero initialisation of the flattened array elements.
+[graphviz]
+----
+include::diagrams/2_l.dot[]
+----
+
 |
 [graphviz]
 ----
@@ -882,6 +886,11 @@ include::diagrams/2.dot[]
 list.add("B");
 list.add("C");
 ----
+
+[graphviz]
+----
+include::diagrams/3_l.dot[]
+----
 |
 [graphviz]
 ----
@@ -897,6 +906,11 @@ include::diagrams/3.dot[]
 [source,java]
 ----
 list.pollFirst();
+----
+
+[graphviz]
+----
+include::diagrams/4_l.dot[]
 ----
 |
 [graphviz]
@@ -915,7 +929,13 @@ include::diagrams/4.dot[]
 list.add("D");
 ----
 
-* List populates the `afterTail`, just like ArrayDeque, to avoid fragmentation.
+List populates the `afterTail`, just like ArrayDeque, to avoid fragmentation.
+
+[graphviz]
+----
+include::diagrams/5_l.dot[]
+----
+
 |
 [graphviz]
 ----
@@ -930,12 +950,17 @@ include::diagrams/5.dot[]
 |
 [source,java]
 ----
-list.addFirst("E");
-list.addFirst("F");
+list.addFirst("E"); list.addFirst("F");
 list.addFirst("G");
 ----
 
-* If we use it only as `Deque`, we'll never have more than two fragments!
+If we use it only as `Deque`, we'll never have more than two fragments!
+
+[graphviz]
+----
+include::diagrams/6_l.dot[]
+----
+
 |
 [graphviz]
 ----
@@ -953,7 +978,12 @@ include::diagrams/6.dot[]
 list.remove("B");
 ----
 
-* Removal from the middle will lead to fragmentation of both used and free node lists.
+Removal from the middle will lead to fragmentation of both used and free node lists.
+
+[graphviz]
+----
+include::diagrams/7_l.dot[]
+----
 |
 [graphviz]
 ----
@@ -968,11 +998,15 @@ include::diagrams/7.dot[]
 |
 [source,java]
 ----
-list.add("H");
-list.add("I");
+list.add("H"); list.add("I");
 ----
 
-* Free nodes are being reused.
+Free nodes are being reused.
+
+[graphviz]
+----
+include::diagrams/8_l.dot[]
+----
 |
 [graphviz]
 ----
@@ -992,7 +1026,13 @@ list.add("J"); list.add("K");
 list.add("L"); list.add("M");
 ----
 
-* Free nodes are being reused.
+Growing the buffer.
+
+[graphviz]
+----
+include::diagrams/9_l.dot[]
+----
+
 |
 [graphviz]
 ----

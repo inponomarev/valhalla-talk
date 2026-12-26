@@ -46,11 +46,4 @@ edge  [fontname="Helvetica", penwidth=1.3];
   header:head:e       -> nodes:l8:w [color="#1f78b4"];
   header:tail:e       -> nodes:l3:w [color="#1f78b4"];
   header:afterTail:e  -> nodes:l4:w [color="#666666", style=dashed];
-
-  // ---------------- LIVE LIST ----------------
-  nodes:s8:e -> nodes:s9:e [dir=both, color="#1f78b4"];
-  nodes:s9:e -> nodes:s0:e [dir=both, color="#1f78b4"];
-  nodes:s0:e -> nodes:s1:e [dir=both, color="#1f78b4"];
-  nodes:s1:e -> nodes:s2:e [dir=both, color="#1f78b4"];
-  nodes:s2:e -> nodes:s3:e [dir=both, color="#1f78b4"];
 }
