@@ -38,18 +38,18 @@ set key inside left top \
     box opaque
 
 linked_fit(x) = k_linked*x
-valrec_fit(x) = k_valrec*x
+ring_fit(x) = k_ring*x
 
 k_linked = 1.0
-k_valrec = 1.0
+k_ring = 1.0
 
 set fit quiet nolog
 
 fit linked_fit(x) "getMiddle.dat" using 1:4 via k_linked
-fit valrec_fit(x) "getMiddle.dat" using 1:6 via k_valrec
+fit ring_fit(x) "getMiddle.dat" using 1:6 via k_ring
 
 linked_fit_label = sprintf("LinkedList O(n): y = %.2g x", k_linked)
-valrec_fit_label = sprintf("ValRec O(n): y = %.2g x", k_valrec)
+ring_fit_label = sprintf("Ring O(n): y = %.2g x", k_ring)
 
 # ArrayList: blue, squares
 set style line 1 \
@@ -65,7 +65,7 @@ set style line 2 \
     pointtype 7 \
     pointsize 1.7
 
-# ValRecArrayBackedList: bluish green, triangles
+# RingArrayBackedList: bluish green, triangles
 set style line 3 \
     linecolor rgb "#009E73" \
     linewidth 3 \
@@ -78,7 +78,7 @@ set style line 4 \
     linewidth 3 \
     dashtype 2
 
-# ValRecArrayBackedList fit: matching colour, different dash
+# RingArrayBackedList fit: matching colour, different dash
 set style line 5 \
     linecolor rgb "#009E73" \
     linewidth 3 \
@@ -93,10 +93,10 @@ plot \
         title "LinkedList", \
     "" using 1:6:7 \
         with yerrorlines ls 3 \
-        title "ValRecArrayBackedList", \
+        title "RingArrayBackedList", \
     linked_fit(x) \
         with lines ls 4 \
         title linked_fit_label, \
-    valrec_fit(x) \
+    ring_fit(x) \
         with lines ls 5 \
-        title valrec_fit_label
+        title ring_fit_label

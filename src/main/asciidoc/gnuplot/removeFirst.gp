@@ -66,7 +66,7 @@ set style line 3 \
     pointtype 7 \
     pointsize 1.7
 
-# ValRecArrayBackedList: bluish green, triangles
+# RingArrayBackedList: bluish green, triangles
 set style line 4 \
     linecolor rgb "#009E73" \
     linewidth 3 \
@@ -91,7 +91,7 @@ plot \
         title "LinkedList", \
     "" using 1:8:9 \
         with yerrorlines ls 4 \
-        title "ValRecArrayBackedList", \
+        title "RingArrayBackedList", \
     f(x) \
         with lines ls 5 \
         title fit_label

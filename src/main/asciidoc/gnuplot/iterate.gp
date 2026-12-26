@@ -43,24 +43,24 @@ set key inside left top \
 arraylist_fit(x) = k_arraylist*x
 arraydeque_fit(x) = k_arraydeque*x
 linkedlist_fit(x) = k_linkedlist*x
-valrec_fit(x)    = k_valrec*x
+ring_fit(x)      = k_ring*x
 
 k_arraylist  = 0.1
 k_arraydeque = 0.1
 k_linkedlist = 1.0
-k_valrec     = 1.0
+k_ring       = 1.0
 
 set fit quiet nolog
 
 fit arraylist_fit(x) "iterate.dat" using 1:2 via k_arraylist
 fit arraydeque_fit(x) "iterate.dat" using 1:4 via k_arraydeque
 fit linkedlist_fit(x) "iterate.dat" using 1:6 via k_linkedlist
-fit valrec_fit(x)    "iterate.dat" using 1:8 via k_valrec
+fit ring_fit(x)      "iterate.dat" using 1:8 via k_ring
 
 arraylist_fit_label  = sprintf("ArrayList O(n): y = %.2g x", k_arraylist)
 arraydeque_fit_label = sprintf("ArrayDeque O(n): y = %.2g x", k_arraydeque)
 linkedlist_fit_label = sprintf("LinkedList O(n): y = %.2g x", k_linkedlist)
-valrec_fit_label     = sprintf("ValRec O(n): y = %.2g x", k_valrec)
+ring_fit_label       = sprintf("Ring O(n): y = %.2g x", k_ring)
 
 # ArrayList: blue, squares
 set style line 1 \
@@ -83,7 +83,7 @@ set style line 3 \
     pointtype 7 \
     pointsize 1.7
 
-# ValRecArrayBackedList: bluish green, triangles
+# RingArrayBackedList: bluish green, triangles
 set style line 4 \
     linecolor rgb "#009E73" \
     linewidth 3 \
@@ -123,7 +123,7 @@ plot \
         title "LinkedList", \
     "" using 1:8:9 \
         with yerrorlines ls 4 \
-        title "ValRecArrayBackedList", \
+        title "RingArrayBackedList", \
     arraylist_fit(x) \
         with lines ls 5 \
         title arraylist_fit_label, \
@@ -133,6 +133,6 @@ plot \
     linkedlist_fit(x) \
         with lines ls 7 \
         title linkedlist_fit_label, \
-    valrec_fit(x) \
+    ring_fit(x) \
         with lines ls 8 \
-        title valrec_fit_label
+        title ring_fit_label
