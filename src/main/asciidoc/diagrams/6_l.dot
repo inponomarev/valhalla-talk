@@ -22,24 +22,24 @@ edge  [fontname="Helvetica", penwidth=1.3, arrowsize=0.6];
   n9 [pos="-1.18,1.62!", fillcolor="white", color="#f5b800", penwidth=4, label=<<B><FONT POINT-SIZE="18">F</FONT></B><BR/>[9]>];
 
   // ---------------- LINKS ----------------
-  n8 -> n9 [dir=both, color="#1f78b4"];
-  n9 -> n0 [dir=both, color="#1f78b4"];
-  n0 -> n1 [dir=both, color="#1f78b4"];
-  n1 -> n2 [dir=both, color="#1f78b4"];
-  n2 -> n3 [dir=both, color="#1f78b4"];
-  n3 -> n4 [dir=both, color="#666666", style=dashed];
-  n4 -> n5 [dir=both, color="#666666", style=dashed];
-  n5 -> n6 [dir=both, color="#666666", style=dashed];
-  n6 -> n7 [dir=both, color="#666666", style=dashed];
-  n7 -> n8 [dir=both, color="#666666", style=dashed];
+  n8 -> n9 [dir=both, color="#009E73"];
+  n9 -> n0 [dir=both, color="#009E73"];
+  n0 -> n1 [dir=both, color="#009E73"];
+  n1 -> n2 [dir=both, color="#009E73"];
+  n2 -> n3 [dir=both, color="#009E73"];
+  n3 -> n4 [dir=both, color="#66C5AB", style=dashed];
+  n4 -> n5 [dir=both, color="#66C5AB", style=dashed];
+  n5 -> n6 [dir=both, color="#66C5AB", style=dashed];
+  n6 -> n7 [dir=both, color="#66C5AB", style=dashed];
+  n7 -> n8 [dir=both, color="#66C5AB", style=dashed];
 
   // ---------------- HEADER FIELDS ----------------
   beforeHead [shape=plain, style="", fixedsize=false, pos="-3.04,-0.87!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#fff2b3">beforeHead</TD></TR></TABLE>>];
-  beforeHead -> n7 [color="#666666", style=dashed];
+  beforeHead -> n7 [color="#66C5AB", style=dashed];
   head [shape=plain, style="", fixedsize=false, pos="-3.04,0.87!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#fff2b3">head</TD></TR></TABLE>>];
-  head -> n8 [color="#1f78b4"];
+  head -> n8 [color="#009E73"];
   tail [shape=plain, style="", fixedsize=false, pos="3.04,-0.87!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD>tail</TD></TR></TABLE>>];
-  tail -> n3 [color="#1f78b4"];
+  tail -> n3 [color="#009E73"];
   afterTail [shape=plain, style="", fixedsize=false, pos="1.88,-2.27!", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD>afterTail</TD></TR></TABLE>>];
-  afterTail -> n4 [color="#666666", style=dashed];
+  afterTail -> n4 [color="#66C5AB", style=dashed];
 }
