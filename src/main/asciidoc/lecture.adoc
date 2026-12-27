@@ -28,34 +28,305 @@ include::_doc_general_attributes.adoc[]
 //== Часть 1. Введение
 :!figure-caption:
 
+== Part 1: Prologue
+
+== A long time ago in a galaxy far, far away...
+
+* Java celebrated 30th anniversary in 2026 (https://youtu.be/ZqGSg4b_cZA[youtu.be/ZqGSg4b_cZA]), and Valhalla preview release is planned for March 2027.
+* In a way, with Valhalla we don't get something new in principle.
+* The story starts 54 years ago: with features and dangers of low-level languages like C, for which Java took its own approach.
+
+[gnuplot,format=svg,width=1400,height=350]
+....
+include::gnuplot/languages-timeline.gp[]
+....
+
+== In C, we have full control of where we allocate things
+
+[cols="50a,50a"]
+|===
+|
+[source,c]
+----
+typedef struct {
+    int year;
+    int month;
+    int day;
+} Date;
+/* "stack allocation" */
+Date val_date =
+  {.year = 2026, .month = 8, .day = 15};
+/* "heap allocation" */
+Date* ptr_date = malloc(sizeof(Date));
+
+*ptr_date = val_date; // values copied
+ptr_date->day++; // value on heap increased
+print_date(val_date); // 2026-8-15
+print_date(*ptr_date); // 2026-8-16
+----
+|
+[graphviz]
+----
+include::diagrams/c-stack-and-heap-allocation.dot[]
+----
+|===
+
+== In C, we have full control of how we pass the arguments
+
+[cols="50a,50a"]
+|===
+|
+[source,c]
+----
+Date modify_months(Date date1, Date *date2) {
+  date1.month++;
+  date2->month++;
+  return date1;
+}
+
+Date result =
+  modify_months(
+    *ptr_date, // value at pointer
+    &val_date  // address of value
+);
+
+// passed by pointer, modified
+print_date(val_date); // 2026-9-15
+//  passed by value, unmodified
+print_date(*ptr_date); // 2026-8-16
+// new value
+print_date(result); //2026-9-16
+----
+
+|
+[graphviz]
+----
+include::diagrams/c-pass-by-value-and-pointer.dot[]
+----
+|===
+
+== Arrays of values and arrays of pointers
+
+[cols="50a,50a"]
+|===
+|
+[source,c]
+----
+Date val_dates[3];
+val_dates[0] = val_date;
+val_dates[1] = *ptr_date;
+val_dates[2] = result;
+
+Date* ptr_dates[3];
+ptr_dates[0] = &val_dates[0];
+ptr_dates[1] = &val_dates[1];
+ptr_dates[2] = &val_dates[1];
+----
+|
+[graphviz]
+----
+include::diagrams/c-array-of-values-vs-pointers.dot[]
+----
+|===
+
+== C language horrors: dangling pointers
+
+[cols="50a,50a"]
+|===
+|
+[source,c]
+----
+void fillInterval(Date* from, Date* to) {
+  *from = (Date){.year = 2026,
+    .month = 8, .day = 15};
+  Date dateTo = (Date){.year = 2026,
+    .month = 8, .day = 16};
+  to = &dateTo;
+  free(from);
+}
+
+void main() {
+  Date* from = malloc(sizeof(Date));
+  Date* to = NULL;
+  fillInterval(from, to);
+  print_date(*from); //Access violation
+  print_date(*to);
+}
+----
+|
+
+[graphviz]
+----
+include::diagrams/c-dangling-pointers.dot[]
+----
+
+|===
+
+== C language horrors: lost pointer / memory leak
+
+[cols="50a,50a"]
+|===
+|
+[source,c]
+----
+Date* date = malloc(sizeof(Date));
+*date =
+  (Date){.year = 2026,
+         .month = 8,
+         .day = 15};
+date = malloc(sizeof(Date));
+*date =
+  (Date){.year = 2026,
+         .month = 8,
+         .day = 16};
+----
+|
+[graphviz]
+----
+include::diagrams/c-memory-leak.dot[]
+----
+|===
 
 
 
+== Java came to the rescue: no `*`, no `&`, everything is predefined
 
-== Эпиграф 1
+[cols="50a,50a"]
+|===
+|
+[source,java]
+----
+@AllArgsConstructor @ToString
+class Date {
+  int day; int month; int year; }
+
+int modifyMonths(int month, Date date) {
+  month++; date.month++;
+  return month; }
+
+Date d = new Date(15, 8, 2026);
+int month = 8;
+int result = modifyMonths(month, d);
+println(month);  // 8
+println(d);      // Date(d=15, m=9, y=2026)
+println(result); // 9
+----
+
+|
+[graphviz]
+----
+include::diagrams/java-argument-passing.dot[]
+----
+|===
+
+== Java arrays of objects contain references
+
+[cols="50a,50a"]
+|===
+|
+[source,java]
+----
+Date[] dates = new Date[3];
+
+dates[0] = new Date(1, 1, 2023);
+dates[1] = new Date(2, 2, 2024);
+dates[2] = dates[1];
+----
+
+|
+[graphviz]
+----
+include::diagrams/java-array-of-references.dot[]
+----
+|===
+
+== Lost reference is not a problem
+
+[cols="50a,50a"]
+|===
+|
+[source,java]
+----
+dates = new Date[0];
+----
+
+|
+[graphviz]
+----
+include::diagrams/java-lost-reference-gc.dot[]
+----
+|===
+
+== So, these design decisions from 1995 were justified
+
+[cols="50a,50a"]
+|===
+|
+* No allocations on stack
+* No manual deallocation
+|  => no dangling references
+|
+* Garbage collection
+|=> no "lost reference" problem
+|
+* 8 predefined primitive types (`byte`, `short`, `int`, `long`, `char`, `float`, `double`, `boolean`)
+| A performance trade-off, which complicated the type system, language teaching and led to further problematic decisions such as need of boxing to use these types in generics.
+|===
+
+[.fragment]
+[source,java]
+----
+Object a = 2026; //4 bytes -> 16 bytes
+Object b = 2026;
+/*false (before Valhalla)*/
+out.println(a == b);
+/*true*/
+out.println(a.equals(b));
+----
+
+
+== Of course, Java way is not the only way...
+
+[cols="20a,80a"]
+|===
+|
+image::c_sharp_logo_2023.svg[{image-80-width}]
+|
+C# ("Java competitor", 4 years younger than Java)
+
+* has GC, but also has `struct` for "stack-allocated" value types and `ref` for passing values by reference.
+* `ref` escape scope is checked by the compiler: you cannot pass a `ref` to something stack-allocated into a global storage.
+* `List<int>` doesn't use boxing.
+|===
+
+
+== Of course, Java way is not the only way...
+
+[cols="20a,80a"]
+|===
+|
+image::rust-logo-blk.svg[{image-80-width}]
+|
+Rust ("C competitor", roughly 10 years younger than Java)
+
+* Has `struct`, immutable (`&`) and mutable (`&mut`) references
+* Borrow checking/lifetime checking in compile time.
+|===
+
+
+== ...But for the 20 years that followed, C and Java have remained the top 2 languages on TIOBE index
+
+[gnuplot,{image-70-width}]
+----
+include::gnuplot/tiobe-index.gp[]
+----
+
+== Part 2: Linked List: a good data structure in bad environment
+
+== Does anyone use `LinkedList`?
 
 :x-post-url: https://x.com/joshbloch/status/583813919019573248
 include::x-post.adoc[]
-
-== Эпиграф 2
-
-:x-post-url: https://x.com/tagir_valeev/status/1217288714075897857
-include::x-post.adoc[]
-//image::tagir1.png[]
-
-[%notitle]
-== Эпиграф 2
-
-:x-post-url: https://x.com/tagir_valeev/status/1217288776877297664
-include::x-post.adoc[]
-//image::tagir2.png[]
-
-[%notitle]
-== Эпиграф 2
-
-:x-post-url: https://x.com/tagir_valeev/status/1217288846674669568
-include::x-post.adoc[]
-//image::tagir3.png[]
 
 
 == What is `LinkedList`?
@@ -198,6 +469,62 @@ for (String s : List.of("foo", "bar", "baz")) { list.add(s); deque.add(s); }
 ----
 include::diagrams/arraylist-memory-layout.dot[]
 ----
+
+== `ArrayDeque` mechanics: ring buffer
+
+[cols="45a,55a"]
+|===
+|
+[source,java]
+----
+Deque<String> deque =
+  new ArrayDeque<>();
+deque.add("A"); 
+deque.add("B"); 
+deque.add("C"); 
+
+----
+|
+[graphviz]
+----
+include::diagrams/ad1.dot[]
+----
+|===
+
+== `ArrayDeque` mechanics: ring buffer
+
+[cols="45a,55a"]
+|===
+|
+[source,java]
+----
+deque.pollFirst(); 
+----
+|
+[graphviz]
+----
+include::diagrams/ad2.dot[]
+----
+|===
+
+
+== `ArrayDeque` mechanics: ring buffer
+
+[cols="45a,55a"]
+|===
+|
+[source,java]
+----
+deque.addFirst("D");
+deque.addFirst("E");
+deque.addFirst("F");
+----
+|
+[graphviz]
+----
+include::diagrams/ad3.dot[]
+----
+|===
 
 
 
@@ -372,6 +699,8 @@ Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
 3. Higher load on GC
 
 
+== Part 3: Saving Private LinkedList
+
 == Could we pack `LinkedList` into an `Object[]`?
 
 * The trick is not new : `HashMap` vs MapN
@@ -428,6 +757,18 @@ Only if Java had `&` operator!
 include::diagrams/array-linked-list-object-indices.dot[]
 ----
 
+
+== Well, it's enough to just store indices everywhere...
+
+[graphviz]
+----
+include::diagrams/array-linked-list-boxed-int-indices.dot[]
+----
+
+
+* `Integer` is 16 bytes instead of `int`{zwsp}'s 4...
+
+
 == Or if it was possible to store `int`{zwsp}s together with `Object`{zwsp}s...
 
 [graphviz]
@@ -445,335 +786,6 @@ include::diagrams/array-linked-list-int-indices.dot[]
 ----
 include::diagrams/array-linked-list-xor-indices.dot[]
 ----
-
-== A long time ago in a galaxy far, far away...
-
-* Java celebrated 30th anniversary in 2026 (https://youtu.be/ZqGSg4b_cZA[youtu.be/ZqGSg4b_cZA]), and Valhalla preview release is planned for March 2027.
-* In a way, with Valhalla we don't get something new in principle.
-* The story starts 54 years ago: with features and dangers of low-level languages like C, for which Java took its own approach.
-
-[gnuplot,format=svg,width=1400,height=350]
-....
-include::gnuplot/languages-timeline.gp[]
-....
-
-
-
-== In C, we have full control of where we allocate things
-
-[cols="50a,50a"]
-|===
-|
-[source,c]
-----
-typedef struct {
-    int year;
-    int month;
-    int day;
-} Date;
-/* "stack allocation" */
-Date val_date =
-  {.year = 2026, .month = 8, .day = 15};
-/* "heap allocation" */
-Date* ptr_date = malloc(sizeof(Date));
-
-*ptr_date = val_date; // values copied
-ptr_date->day++; // value on heap increased
-print_date(val_date); // 2026-8-15
-print_date(*ptr_date); // 2026-8-16
-----
-|
-[graphviz]
-----
-include::diagrams/c-stack-and-heap-allocation.dot[]
-----
-|===
-
-== In C, we have full control of how we pass the arguments
-
-[cols="50a,50a"]
-|===
-|
-[source,c]
-----
-Date modify_months(Date date1, Date *date2) {
-  date1.month++;
-  date2->month++;
-  return date1;
-}
-
-Date result =
-  modify_months(
-    *ptr_date, // value at pointer
-    &val_date  // address of value
-);
-
-// passed by pointer, modified
-print_date(val_date); // 2026-9-15
-//  passed by value, unmodified
-print_date(*ptr_date); // 2026-8-16
-// new value
-print_date(result); //2026-9-16
-----
-
-|
-[graphviz]
-----
-include::diagrams/c-pass-by-value-and-pointer.dot[]
-----
-|===
-
-== Arrays of values and arrays of pointers
-
-[cols="50a,50a"]
-|===
-|
-[source,c]
-----
-Date val_dates[3];
-val_dates[0] = val_date;
-val_dates[1] = *ptr_date;
-val_dates[2] = result;
-
-Date* ptr_dates[3];
-ptr_dates[0] = &val_dates[0];
-ptr_dates[1] = &val_dates[1];
-ptr_dates[2] = &val_dates[1];
-----
-|
-[graphviz]
-----
-include::diagrams/c-array-of-values-vs-pointers.dot[]
-----
-|===
-
-== C language horrors: dangling pointers
-
-[cols="50a,50a"]
-|===
-|
-[source,c]
-----
-void fillInterval(Date* from, Date* to) {
-  *from = (Date){.year = 2026,
-    .month = 8, .day = 15};
-  Date dateTo = (Date){.year = 2026,
-    .month = 8, .day = 16};
-  to = &dateTo;
-  free(from);
-}
-
-void main() {
-  Date* from = malloc(sizeof(Date));
-  Date* to = NULL;
-  fillInterval(from, to);
-  print_date(*from); //Access violation
-  print_date(*to);
-}
-----
-|
-
-[graphviz]
-----
-include::diagrams/c-dangling-pointers.dot[]
-----
-
-|===
-
-== C language horrors: lost pointer / memory leak
-
-[cols="50a,50a"]
-|===
-|
-[source,c]
-----
-Date* date = malloc(sizeof(Date));
-*date =
-  (Date){.year = 2026,
-         .month = 8,
-         .day = 15};
-date = malloc(sizeof(Date));
-*date =
-  (Date){.year = 2026,
-         .month = 8,
-         .day = 16};
-----
-|
-[graphviz]
-----
-include::diagrams/c-memory-leak.dot[]
-----
-|===
-
-
-
-== Java to the rescue: no `*`, no `&`, everything is predefined
-
-[cols="50a,50a"]
-|===
-|
-[source,java]
-----
-@AllArgsConstructor @ToString
-class Date {
-  int day; int month; int year; }
-
-int modifyMonths(int month, Date date) {
-  month++; date.month++;
-  return month; }
-
-Date d = new Date(15, 8, 2026);
-int month = 8;
-int result = modifyMonths(month, d);
-println(month);  // 8
-println(d);      // Date(d=15, m=9, y=2026)
-println(result); // 9
-----
-
-|
-[graphviz]
-----
-include::diagrams/java-argument-passing.dot[]
-----
-|===
-
-== Java arrays of objects contain references
-
-[cols="50a,50a"]
-|===
-|
-[source,java]
-----
-Date[] dates = new Date[3];
-
-dates[0] = new Date(1, 1, 2023);
-dates[1] = new Date(2, 2, 2024);
-dates[2] = dates[1];
-----
-
-|
-[graphviz]
-----
-include::diagrams/java-array-of-references.dot[]
-----
-|===
-
-== Lost reference is not a problem
-
-[cols="50a,50a"]
-|===
-|
-[source,java]
-----
-dates = new Date[0];
-----
-
-|
-[graphviz]
-----
-include::diagrams/java-lost-reference-gc.dot[]
-----
-|===
-
-== So, these design decisions from 1995 were justified
-
-[cols="50a,50a"]
-|===
-|
-* No allocations on stack
-* No manual deallocation
-|  => no dangling references
-|
-* Garbage collection
-|=> no "lost reference" problem
-|
-* 8 predefined primitive types (`byte`, `short`, `int`, `long`, `char`, `float`, `double`, `boolean`)
-| A performance trade-off, which complicated the type system, language teaching and led to further problematic decisions such as need of boxing to use these types in generics.
-|===
-
-== Of course, Java way is not the only way...
-
-[cols="20a,80a"]
-|===
-|
-image::c_sharp_logo_2023.svg[{image-80-width}]
-|
-C# ("Java competitor", 4 years younger than Java)
-
-* has GC, but also has `struct` for "stack-allocated" value types and `ref` for passing values by reference.
-* `ref` escape scope is checked by the compiler: you cannot pass a `ref` to something stack-allocated into a global storage.
-* `List<int>` doesn't use boxing.
-|===
-
-
-== Of course, Java way is not the only way...
-
-[cols="20a,80a"]
-|===
-|
-image::rust-logo-blk.svg[{image-80-width}]
-|
-Rust ("C competitor", roughly 10 years younger than Java)
-
-* Has `struct`, immutable (`&`) and mutable (`&mut`) references
-* Borrow checking/lifetime checking in compile time.
-|===
-
-
-== ...But for the 20 years that followed, C and Java have remained the top 2 languages on TIOBE index
-
-[gnuplot,{image-70-width}]
-----
-include::gnuplot/tiobe-index.gp[]
-----
-
-
-== The price we pay for safety in Java:+++<br/>+++memory and performance overhead
-
-Objects that could have been simple values: Java21, 64bits, compressed references, measured with JOL:
-
-[cols="40a,60a"]
-|===
-| `Integer`/ `AtomicInteger`
-| 8 bytes header + 4 bytes class + 4 bytes data = 16 bytes (4x overhead)
-| `LocalDate`
-| 8 bytes header, 4 bytes class, 4 bytes year,2 bytes month, 2 bytes day, 4 bytes alignment gap = 24 bytes (3x overhead)
-| `java.util.LinkedList$Node`
-|   +24 bytes per entry
-//| `java.util.HashMap$Node`
-//| +32 bytes per entry
-//| `java.util.LinkedHashMap$Entry`
-//| +40 bytes per entry
-//| `java.util.TreeMap$Entry`
-//| +40 bytes per entry
-|===
-
-== Boxing introduces a significant performance overhead
-
-[cols="50a,50a"]
-|===
-|
-
-A wrapper object with 4x memory overhead for a simple `int`:
-
-[source,java]
-----
-Object a = 2026;
-Object b = 2026;
-/*false (before Valhalla)*/
-out.println(a == b);
-/*true*/
-out.println(a.equals(b));
-----
-|
-[gnuplot]
-----
-include::gnuplot/boxing-overhead.gp[]
-----
-|===
-
-(Yet nobody uses `IntArrayList` outside of very specific cases.)
-
 
 
 == Here comes Valhalla!
@@ -844,7 +856,7 @@ include::diagrams/valhalla-flattened-array.dot[]
 [source,java]
 ----
 var list =
-  new RingArrayBackedList();
+  new RingArrayBackedList<String>();
 ----
 |
 [graphviz]

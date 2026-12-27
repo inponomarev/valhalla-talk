@@ -83,6 +83,7 @@ digraph G {
       shape=plain
       label=<
         <TABLE BORDER="1" COLOR="#cc6666" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR><TD BGCOLOR="#f4cccc" COLSPAN="2"><FONT COLOR="#a61c1c"><B>(freed)</B></FONT></TD></TR>
           <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">year</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">2026</TD></TR>
           <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">month</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">8</TD></TR>
           <TR><TD ALIGN="LEFT" BGCOLOR="#fde9e7">day</TD><TD ALIGN="LEFT" BGCOLOR="#fde9e7">15</TD></TR>
