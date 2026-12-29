@@ -1,0 +1,89 @@
+digraph G {
+  graph [dpi=180, rankdir="LR", nodesep=0.2, ranksep=0.8, fontname="Helvetica"];
+  node  [fontname="Helvetica"];
+  edge  [fontname="Helvetica"];
+
+  Leak[shape=note, label="This will remain\non heap forever"];
+
+
+  // ---------------- STACK ----------------
+  stack [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR>
+          <TD BORDER="1">Stack</TD>
+        </TR>
+
+        <TR>
+          <TD>
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#e6e6e6"><B>main</B></TD>
+              </TR>
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD BGCOLOR="#f2f2f2" PORT="date">Date* date</TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+            </TABLE>
+          </TD>
+        </TR>
+      </TABLE>
+    >
+  ];
+
+  // ---------------- HEAP ----------------
+  subgraph cluster_heap {
+    label="Heap";
+    color="black";
+
+    heap_lost_date [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD ALIGN="LEFT">year</TD>
+            <TD ALIGN="LEFT">2026</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">month</TD>
+            <TD ALIGN="LEFT">8</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">day</TD>
+            <TD ALIGN="LEFT">15</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+
+    heap_date [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD ALIGN="LEFT">year</TD>
+            <TD ALIGN="LEFT">2026</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">month</TD>
+            <TD ALIGN="LEFT">8</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">day</TD>
+            <TD ALIGN="LEFT">16</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+
+  }
+
+  stack:date -> heap_date [];
+  Leak -> heap_lost_date[arrowhead=none];
+}

@@ -1,0 +1,82 @@
+digraph G {
+  graph [dpi=180, rankdir="LR", nodesep=1.0, ranksep=0.8];
+  node  [fontname="Helvetica"];
+  edge  [fontname="Helvetica"];
+
+  ptr_dates [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR>
+          <TD BGCOLOR="#e6e6e6"><B>Date* ptr_dates[3]</B></TD>
+        </TR>
+        <TR>
+          <TD PORT="p0" ALIGN="LEFT">ptr_dates[0]</TD>
+        </TR>
+        <TR>
+          <TD PORT="p1" ALIGN="LEFT">ptr_dates[1]</TD>
+        </TR>
+        <TR>
+          <TD PORT="p2" ALIGN="LEFT">ptr_dates[2]</TD>
+        </TR>
+      </TABLE>
+    >
+  ];
+
+  val_dates [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+        <TR>
+          <TD BGCOLOR="#e6e6e6" COLSPAN="3"><B>Date val_dates[3]</B></TD>
+        </TR>
+
+        <TR>
+          <TD PORT="v0" BGCOLOR="#f2f2f2" ROWSPAN="3">val_dates[0]</TD>
+          <TD ALIGN="LEFT">year</TD>
+          <TD ALIGN="LEFT">2026</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">month</TD>
+          <TD ALIGN="LEFT">9</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">day</TD>
+          <TD ALIGN="LEFT">15</TD>
+        </TR>
+
+        <TR>
+          <TD PORT="v1" BGCOLOR="#f2f2f2" ROWSPAN="3">val_dates[1]</TD>
+          <TD ALIGN="LEFT">year</TD>
+          <TD ALIGN="LEFT">2026</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">month</TD>
+          <TD ALIGN="LEFT">8</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">day</TD>
+          <TD ALIGN="LEFT">16</TD>
+        </TR>
+
+        <TR>
+          <TD PORT="v2" BGCOLOR="#f2f2f2" ROWSPAN="3">val_dates[2]</TD>
+          <TD ALIGN="LEFT">year</TD>
+          <TD ALIGN="LEFT">2026</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">month</TD>
+          <TD ALIGN="LEFT">9</TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT">day</TD>
+          <TD ALIGN="LEFT">16</TD>
+        </TR>
+      </TABLE>
+    >
+  ];
+
+  ptr_dates:p0:e -> val_dates:v0:w;
+  ptr_dates:p1:e -> val_dates:v1:w;
+  ptr_dates:p2:e -> val_dates:v1:w;
+}

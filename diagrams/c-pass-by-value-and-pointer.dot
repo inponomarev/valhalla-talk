@@ -1,0 +1,141 @@
+digraph G {
+  graph [dpi=180, rankdir="LR", nodesep=0.6, ranksep=0.8, fontname="Helvetica"];
+  node  [fontname="Helvetica"];
+
+
+  // ---------------- STACK ----------------
+  stack [
+    shape=plain
+    label=<
+      <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+
+        <TR>
+          <TD BORDER="1">Stack</TD>
+        </TR>
+
+        <!-- modify_months frame -->
+        <TR>
+          <TD>
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#e6e6e6" PORT= "modify"><B>modify_months</B></TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD BGCOLOR="#f2f2f2" COLSPAN="2">Date date1</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">year</TD>
+                      <TD ALIGN="LEFT">2026</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">month</TD>
+                      <TD ALIGN="LEFT">9</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">day</TD>
+                      <TD ALIGN="LEFT">16</TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD PORT="date2" BGCOLOR="#f2f2f2">Date* date2</TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+            </TABLE>
+          </TD>
+        </TR>
+
+        <!-- main frame -->
+        <TR>
+          <TD>
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+              <TR>
+                <TD BGCOLOR="#e6e6e6" PORT= "main" ><B>main</B></TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD PORT="val_date" BGCOLOR="#f2f2f2" COLSPAN="2">Date val_date</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">year</TD>
+                      <TD ALIGN="LEFT">2026</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">month</TD>
+                      <TD ALIGN="LEFT">9</TD>
+                    </TR>
+                    <TR>
+                      <TD ALIGN="LEFT">day</TD>
+                      <TD ALIGN="LEFT">15</TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+
+              <TR>
+                <TD>
+                  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+                    <TR>
+                      <TD PORT="ptr_date" BGCOLOR="#f2f2f2">   Date* ptr_date   </TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+            </TABLE>
+          </TD>
+        </TR>
+
+      </TABLE>
+    >
+  ];
+
+  // date2 points back into the caller's frame
+  stack:date2:w -> stack:val_date:w;
+
+  // ---------------- HEAP ----------------
+  subgraph cluster_heap {
+    label="Heap";
+    color="black";
+
+    heap_date [
+      shape=plain
+      label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+          <TR>
+            <TD ALIGN="LEFT">year</TD>
+            <TD ALIGN="LEFT">2026</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">month</TD>
+            <TD ALIGN="LEFT">8</TD>
+          </TR>
+          <TR>
+            <TD ALIGN="LEFT">day</TD>
+            <TD ALIGN="LEFT">16</TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+  }
+
+  // ptr_date still points to the heap object
+  stack:ptr_date:e -> heap_date:w[];
+
+    // keep heap on the right
+  stack:main -> heap_date [style=invis];
+
+}

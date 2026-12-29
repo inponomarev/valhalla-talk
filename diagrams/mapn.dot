@@ -1,0 +1,36 @@
+digraph Java {
+	dpi=220;
+	rankdir="TB";
+	node[shape=plaintext]
+	node[fontname="Helvetica"]
+	edge[fontname="Helvetica"]
+	n1[label=<
+		<table border='0' cellborder='1' cellspacing='0'>
+			<tr>
+				<td rowspan='2'>MapN</td>
+			</tr>
+			<tr>
+				<td>size: 3</td>
+			</tr>
+		</table>
+	>];
+	n2[label=<
+		<table border='0' cellborder='1' cellspacing='0'>
+			<tr>
+				<td>Aa</td>
+				<td>1</td>
+				<td>BB</td>
+				<td>2</td>
+				<td>null</td>
+				<td>null</td>
+				<td>bar</td>
+				<td>3</td>
+				<td>null</td>
+				<td>null</td>
+				<td>null</td>
+				<td>null</td>
+			</tr>
+		</table>
+	>];
+	n1 -> n2[label="table",fontsize=12];
+}
